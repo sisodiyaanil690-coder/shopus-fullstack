@@ -1,0 +1,69 @@
+.product-card-skeleton {
+  cursor: default;
+  pointer-events: none;
+}
+
+.product-card-skeleton .product-card-skeleton-image {
+  width: 100%;
+  height: 300px;
+  border-radius: 0.6rem;
+}
+
+.product-card-skeleton .product-card-skeleton-rating {
+  display: block;
+  width: 7.5rem;
+  height: 1.5rem;
+}
+
+.product-card-skeleton .product-card-skeleton-name {
+  width: 76%;
+  height: 2rem;
+  border-radius: 0.4rem;
+}
+
+.product-card-skeleton .product-card-skeleton-price {
+  display: block;
+  width: 54%;
+  height: 1.7rem;
+  border-radius: 0.4rem;
+}
+
+.product-card-skeleton .product-card-skeleton-button {
+  display: block;
+  width: 11rem;
+  height: 3.8rem;
+  border-radius: 0.6rem 0 1.2rem;
+}
+
+.product-skeleton-shimmer {
+  background: linear-gradient(
+    100deg,
+    rgba(174, 28, 154, 0.06) 20%,
+    rgba(174, 28, 154, 0.16) 45%,
+    rgba(174, 28, 154, 0.06) 70%
+  );
+  background-size: 220% 100%;
+  animation: product-card-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes product-card-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .product-card-skeleton .product-card-skeleton-image {
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-skeleton-shimmer {
+    animation: none;
+  }
+}

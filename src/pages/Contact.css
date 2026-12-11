@@ -1,0 +1,128 @@
+.contact-page .contact-info-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 18px;
+}
+
+.contact-page .contact-info-card,
+.contact-page .contact-address-card {
+  min-width: 0;
+  border: 1px solid rgba(174, 28, 154, 0.35);
+  border-radius: 8px;
+  background: #fff;
+  padding: 22px;
+}
+
+.contact-page .contact-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contact-page .contact-address-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: rgba(174, 28, 154, 0.06);
+}
+
+.contact-page .contact-info-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ae1c9a;
+  border-radius: 50%;
+  color: #ae1c9a;
+}
+
+.contact-page .contact-info-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.contact-page .contact-info-card .wrapper-heading,
+.contact-page .contact-address-card .wrapper-heading {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.contact-page .contact-info-card a,
+.contact-page .contact-address-card a {
+  overflow-wrap: anywhere;
+  color: #ae1c9a;
+}
+
+.contact-page .contact-form-section .review-form {
+  width: 100%;
+}
+
+.contact-page .account-inner-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.contact-page .account-inner-form .review-form-name {
+  min-width: 0;
+  margin: 0;
+}
+
+.contact-page .review-form-name .form-control,
+.contact-page .review-textarea .form-control {
+  width: 100%;
+}
+
+.contact-page .review-textarea {
+  margin-top: 18px;
+}
+
+.contact-page .review-textarea label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.contact-page .review-textarea textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.contact-field-error {
+  display: block;
+  margin-top: 5px;
+  color: #b42318;
+}
+
+.contact-page [aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.contact-submit .shop-btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 575px) {
+  .contact-page .contact-info-cards,
+  .contact-page .account-inner-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-page .contact-info-card {
+    min-height: auto;
+  }
+
+  .contact-page .contact-address-card {
+    align-items: flex-start;
+    padding: 18px;
+  }
+}
