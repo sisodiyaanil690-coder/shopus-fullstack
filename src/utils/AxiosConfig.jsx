@@ -11,7 +11,7 @@ import {
 
 const baseURL = (
     process.env.REACT_APP_API_URL ||
-    "http://localhost:8000/api"
+    "https://shopus-backend-2.onrender.com/api"
 ).replace(/\/+$/, "");
 
 const api = axios.create({
