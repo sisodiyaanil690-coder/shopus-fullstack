@@ -32,6 +32,9 @@ test("signup password stays independently toggleable and resets after successful
   fireEvent.change(screen.getByLabelText("Email*"), {
     target: { value: "ada@example.com" },
   });
+  const role = screen.getByLabelText("Role*");
+  expect(role).toHaveValue("user");
+  fireEvent.change(role, { target: { value: "seller" } });
   const password = screen.getByLabelText("Password*");
   fireEvent.change(password, { target: { value: "newSecret123" } });
   fireEvent.click(screen.getByRole("button", { name: "Show password" }));
@@ -52,6 +55,7 @@ test("signup password stays independently toggleable and resets after successful
         email: "ada@example.com",
         password: "newSecret123",
         profile: "https://example.com/profile.png",
+        role: "seller",
       },
       { skipAuth: true },
     );
@@ -60,4 +64,31 @@ test("signup password stays independently toggleable and resets after successful
     expect(password).toHaveAttribute("type", "password");
     expect(password).toHaveValue("");
   });
+});
+
+test("signup displays API errors", async () => {
+  api.post.mockRejectedValue({
+    response: { data: { message: "Role must be user or seller" } },
+  });
+  const { container } = render(<CreateAccount />);
+  fireEvent.change(screen.getByLabelText("UserName*"), {
+    target: { value: "Ada" },
+  });
+  fireEvent.change(screen.getByLabelText("Phone*"), {
+    target: { value: "6354218997" },
+  });
+  fireEvent.change(screen.getByLabelText("Email*"), {
+    target: { value: "ada@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText("Password*"), {
+    target: { value: "newSecret123" },
+  });
+  fireEvent.change(screen.getByLabelText("profile*"), {
+    target: { value: "https://example.com/profile.png" },
+  });
+  fireEvent.submit(container.querySelector("form"));
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Role must be user or seller",
+  );
 });
